@@ -1,0 +1,4 @@
+method,mae,rmse,mape_pct,beats_naive
+"SARIMA(1,0,0)(0,1,0,12)+c",726.13,909.33,5.56,True
+Damped_Holt_Winters_ETS,824.35,1019.76,6.34,True
+Seasonal_Naive,1011.5,1169.22,7.88,False
