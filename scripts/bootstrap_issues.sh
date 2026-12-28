@@ -145,7 +145,7 @@ gh issue create --repo "$REPO" \
   --body "Owner: LI MINGZHU (226820) · Handoff: docs/handoffs/03_li_mingzhu_ch7_experiments.md
 Deps: #3 (decoupled from #6 for parallel execution!)
 DoD:
-- Tune >=2 models (LightGBM & RandomForest) on frozen 32k 5 folds via RandomizedSearchCV AND Optuna Bayesian search (NEVER touch 8k test_idx).
+- Tune >=2 models per search method on frozen 32k 5 folds: RandomizedSearchCV (RandomForest + LightGBM) AND Optuna Bayesian search (LightGBM + XGBoost) (NEVER touch 8k test_idx).
 - Inside Pipeline compare Filter (mutual_info_classif), Wrapper/Embedded (RFE/SelectFromModel) and Extraction (PCA); plot feature count vs CV score."
 
 gh issue create --repo "$REPO" \

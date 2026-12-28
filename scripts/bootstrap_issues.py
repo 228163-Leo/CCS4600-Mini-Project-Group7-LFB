@@ -123,7 +123,7 @@ ISSUES = [
         "assignee": "226820-blip",
         "milestone": "M2: Modelling & Projection",
         "labels": ["ch7", "tuning"],
-        "body": "Owner: LI MINGZHU (226820) · Handoff: docs/handoffs/03_li_mingzhu_ch7_experiments.md\nDeps: #3 (decoupled from #6 for parallel execution!)\nDoD:\n- Tune >=2 models (LightGBM & RandomForest) on frozen 32k 5 folds via RandomizedSearchCV AND Optuna Bayesian search (NEVER touch 8k test_idx).\n- Inside Pipeline compare Filter (mutual_info_classif), Wrapper/Embedded (RFE/SelectFromModel) and Extraction (PCA); plot feature count vs CV score.",
+        "body": "Owner: LI MINGZHU (226820) · Handoff: docs/handoffs/03_li_mingzhu_ch7_experiments.md\nDeps: #3 (decoupled from #6 for parallel execution!)\nDoD:\n- Tune >=2 models per search method on frozen 32k 5 folds: RandomizedSearchCV (RandomForest + LightGBM) AND Optuna Bayesian search (LightGBM + XGBoost) (NEVER touch 8k test_idx).\n- Inside Pipeline compare Filter (mutual_info_classif), Wrapper/Embedded (RFE/SelectFromModel) and Extraction (PCA); plot feature count vs CV score.",
     },
     {
         "title": "[#10] Ch 7 Ensembles (RF/LGBM/XGB/Stacking), Efficiency & >=10-run Exp Log",
