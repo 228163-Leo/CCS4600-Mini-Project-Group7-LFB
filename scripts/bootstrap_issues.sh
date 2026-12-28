@@ -96,7 +96,7 @@ Deps: #8, #12, #16, #20
 DoD:
 - Final report <=12 pages (excl. appendices) with 5 passport-size photos on cover, APA references, meeting notes, task list and AI statement.
 - Verify all notebooks (01, 02a, 02b, 03, 04) pass Google Colab Run-All cleanly.
-- Turnitin Similarity <20% & AI writing <20%; PutraBLAST 6-file package named CSC4600_MP_Group07.*."
+- Turnitin Similarity <20% & AI writing <20%; PutraBLAST 6-file package named CCS4600_MP_Group07.*."
 
 # --- M2: PING WENCHAO (@pingwenchao) — #5 to #8 ---
 gh issue create --repo "$REPO" \
@@ -251,7 +251,7 @@ gh issue create --repo "$REPO" \
   --body "Owner: SHENG JIAWEI (226994) · Handoff: docs/handoffs/05_sheng_jiawei_dashboard_ethics.md
 Deps: #18, #19
 DoD:
-- Complete report/CSC4600_MP_Group07_Slides.pptx/.pdf (10–12 slides) with coherent stakeholder data story.
+- Complete report/CCS4600_MP_Group07_Slides.pptx/.pdf (10–12 slides) with coherent stakeholder data story.
 - Run >=1 timed 10-min full-team rehearsal (2.0 min/member) with backup dashboard screenshots & Q&A prep."
 
 echo "=== Done! All 20 Issues (#1–#20) created on ${REPO}. ==="

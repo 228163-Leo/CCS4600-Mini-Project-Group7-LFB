@@ -86,7 +86,7 @@ ISSUES = [
         "assignee": "228163-Leo",
         "milestone": "M3: Dashboard, Report & Final",
         "labels": ["report", "submit"],
-        "body": "Owner: CHEN SHUAIPENG (228163) · Handoff: docs/handoffs/01_chen_shuaipeng_lead_data.md\nDeps: #8, #12, #16, #20\nDoD:\n- Final report <=12 pages (excl. appendices) with 5 passport-size photos on cover, APA references, meeting notes, task list and AI statement.\n- Verify all notebooks (01, 02a, 02b, 03, 04) pass Google Colab Run-All cleanly.\n- PutraBLAST 6-file package named CSC4600_MP_Group07.*.",
+        "body": "Owner: CHEN SHUAIPENG (228163) · Handoff: docs/handoffs/01_chen_shuaipeng_lead_data.md\nDeps: #8, #12, #16, #20\nDoD:\n- Final report <=12 pages (excl. appendices) with 5 passport-size photos on cover, APA references, meeting notes, task list and AI statement.\n- Verify all notebooks (01, 02a, 02b, 03, 04) pass Google Colab Run-All cleanly.\n- PutraBLAST 6-file package named CCS4600_MP_Group07.*.",
     },
     # --- M2: PING WENCHAO (@pingwenchao) #5–#8 ---
     {
@@ -202,7 +202,7 @@ ISSUES = [
         "assignee": "226994-oss",
         "milestone": "M3: Dashboard, Report & Final",
         "labels": ["slides", "demo"],
-        "body": "Owner: SHENG JIAWEI (226994) · Handoff: docs/handoffs/05_sheng_jiawei_dashboard_ethics.md\nDeps: #18, #19\nDoD:\n- Complete report/CSC4600_MP_Group07_Slides.pptx/.pdf (10–12 slides) with coherent stakeholder data story.\n- Run >=1 timed 10-min full-team rehearsal (2.0 min/member) with backup dashboard screenshots & Q&A prep.",
+        "body": "Owner: SHENG JIAWEI (226994) · Handoff: docs/handoffs/05_sheng_jiawei_dashboard_ethics.md\nDeps: #18, #19\nDoD:\n- Complete report/CCS4600_MP_Group07_Slides.pptx/.pdf (10–12 slides) with coherent stakeholder data story.\n- Run >=1 timed 10-min full-team rehearsal (2.0 min/member) with backup dashboard screenshots & Q&A prep.",
     },
 ]
 

@@ -59,9 +59,9 @@ M1 必须在 Issue `#3` 中生产并冻结以下 **4 个唯一真相源文件**�
 - 推送 `main` 后执行 `gh auth login && bash scripts/bootstrap_issues.sh`，自动在 `228163-Leo/CCS4600-Mini-Project-Group7-LFB` 创建全部 Labels、3 个 Milestones（`M1`、`M2`、`M3`）以及 `#1–#20` 共 20 条严格指派给 5 位组员的 Issues。
 
 ### 3.3 最终整合与 PutraBLAST 6 件套（Issue `#4`）
-- 汇总 5 位成员在 `docs/report_drafts/` 下的原创英文草稿，整合成 `report/CSC4600_MP_Group07.pdf`（正文严格 **≤ 12 页**，不含附录；**封面含 5 人姓名、学号、角色与 5 张证件照**；APA 参考文献；附录含会议纪要、任务清单与 AI 工具声明）。
+- 汇总 5 位成员在 `docs/report_drafts/` 下的原创英文草稿，整合成 `report/CCS4600_MP_Group07.pdf`（正文严格 **≤ 12 页**，不含附录；**封面含 5 人姓名、学号、角色与 5 张证件照**；APA 参考文献；附录含会议纪要、任务清单与 AI 工具声明）。
 - 在提交前对 `01`、`02a`、`02b`、`03`、`04` 全部 5 本 Notebook 做 Google Colab `Runtime → Run all` 终审。
-- 在 Turnitin（Class ID `56048146` / Key `PTY8-AE6R-P9ZV-XPQ7`）确认 Similarity `< 20%`（并确保全员人工原创使 AI writing `< 20%`），导出首页 `CSC4600_MP_Group07_Turnitin.pdf` 并打包 PutraBLAST 6 件套（`Data.zip < 25 MB`）。
+- 在 Turnitin（Class ID `56048146` / Key `PTY8-AE6R-P9ZV-XPQ7`）确认 Similarity `< 20%`（并确保全员人工原创使 AI writing `< 20%`），导出首页 `CCS4600_MP_Group07_Turnitin.pdf` 并打包 PutraBLAST 6 件套（`Data.zip < 25 MB`）。
 
 ---
 
@@ -77,7 +77,7 @@ M1 必须在 Issue `#3` 中生产并冻结以下 **4 个唯一真相源文件**�
 - [ ] `#1`：目录树、`README.md`、`.gitignore`、`docs/coding_standards.md`、`notebooks/00_colab_template.ipynb` 已推至 `main`；`bootstrap_issues.sh` 已跑通生成 20 条 Issues 且全员接受 Collaborator 邀请。
 - [ ] `#2`：`docs/data_card.md` 完整记录 39 个字段、GDPR 100% 住宅脱敏实测、UPRN 占位审计与禁止入模黑名单。
 - [ ] `#3`：`src/preprocess.py` 与 `notebooks/01_eda_and_preprocessing.ipynb` 无报错跑通（Colab Run-All 通过）；`data/processed/` 4 份契约文件（`<15 MB`）、`p0_quality_summary.csv` 与 3 张 `p0_*.png` 均已冻结入库。
-- [ ] `#4`：全组 5 本 Notebook 均通过 Colab 端到端复现检查；最终报告 ≤12 页（含 5 人证件照）、Turnitin `<20%`、PutraBLAST 6 件套命名全部符合 `CSC4600_MP_Group07.*`。
+- [ ] `#4`：全组 5 本 Notebook 均通过 Colab 端到端复现检查；最终报告 ≤12 页（含 5 人证件照）、Turnitin `<20%`、PutraBLAST 6 件套命名全部符合 `CCS4600_MP_Group07.*`。
 
 ---
 

@@ -18,7 +18,7 @@
 - `outputs/tables/db_fairness_by_borough.csv`、`outputs/tables/db_ch8_checklist.csv`
 - `outputs/figures/db_fairness_gap.png`、`db_view1_overview.png`、`db_view2_prediction.png`、`db_view3_projection.png`
 - `docs/report_drafts/s06_08_dashboard_ethics.md`
-- `report/CSC4600_MP_Group07_Slides.pptx` / `.pdf`（10–12 页终版 PPT）
+- `report/CCS4600_MP_Group07_Slides.pptx` / `.pdf`（10–12 页终版 PPT）
 
 ### 严禁修改的冻结文件
 - `data/processed/*`、`src/*`、`models/*`（只读加载，绝不重训覆盖！）
@@ -72,7 +72,7 @@
 3. 逐条诚实完成 **Chapter 8 Responsible Data Mining Checklist**（Privacy/PDPA 0 PII & 禁止逆地理编码、Spatial Fairness、Asymmetric FN>FP Life-Safety Cost、Explainability、Human-in-the-loop Dispatch Only、Concept Drift & Quarterly Retraining），导出 `outputs/tables/db_ch8_checklist.csv`。
 4. 用本人原创英文撰写 `docs/report_drafts/s06_08_dashboard_ethics.md`（S6 看板使用指引、S7 Success Metric 验收 + Ch 8 + 局限性、S8 结论与建议；Turnitin AI `<20%`）。
 
-### 3.3 `report/CSC4600_MP_Group07_Slides.pptx/.pdf`（Issue `#20`）
+### 3.3 `report/CCS4600_MP_Group07_Slides.pptx/.pdf`（Issue `#20`）
 - 10–12 页最终汇报 PPT，按任务书 10 分钟结构精准切分给 5 人每人 **2.0 分钟**：
   1. CHEN（2.0 min）：Stakeholder、双问题、数据体检与零泄漏设计
   2. PING（2.0 min）：Ch 6 对比、IF-THEN 规则、SMOTE 与双口径
@@ -95,7 +95,7 @@
 - [ ] `#17`：3 视图框架与全局侧边栏筛选器完成，View 1 实时筛选流畅，`@st.cache_data` 与 `@st.cache_resource` 生效。
 - [ ] `#18`：View 2 实时 999 风险仪表盘、Ch 7/SHAP 与 View 3 情景扇形图/AFA 0–40% 滑块全部联调成功；Streamlit Cloud 在线链接可秒开，导出 3 张视图截图 `db_view1..3.png`。
 - [ ] `#19`：`notebooks/04_ch8_fairness_audit.ipynb` 在 Google Colab 点击 **Runtime → Run all** 全绿跑通；导出 `db_fairness_by_borough.csv`、`db_ch8_checklist.csv`、`db_fairness_gap.png` 与原创草稿 `s06_08_dashboard_ethics.md`。
-- [ ] `#20`：完成 10–12 页终版 PPT（`report/CSC4600_MP_Group07_Slides.pdf/.pptx`）与 ≥1 次 5 人 10 分钟计时彩排；PR 正文包含 `Closes #17`, `Closes #18`, `Closes #19`, `Closes #20`。
+- [ ] `#20`：完成 10–12 页终版 PPT（`report/CCS4600_MP_Group07_Slides.pdf/.pptx`）与 ≥1 次 5 人 10 分钟计时彩排；PR 正文包含 `Closes #17`, `Closes #18`, `Closes #19`, `Closes #20`。
 
 ---
 
@@ -113,7 +113,7 @@ streamlit run dashboard/app.py
 
 # 提交推送：
 git status
-git add notebooks/04_ch8_fairness_audit.ipynb dashboard/ outputs/tables/db_* outputs/figures/db_* docs/report_drafts/s06_08_dashboard_ethics.md report/CSC4600_MP_Group07_Slides.*
+git add notebooks/04_ch8_fairness_audit.ipynb dashboard/ outputs/tables/db_* outputs/figures/db_* docs/report_drafts/s06_08_dashboard_ethics.md report/CCS4600_MP_Group07_Slides.*
 git commit -m "feat(db): deploy 3-view Streamlit dashboard, 8k Ch8 fairness audit & final slides (#17-#20)"
 git push -u origin feat/db-dashboard-ethics
 # 在 GitHub 提 PR 到 main，正文写明：Closes #17, Closes #18, Closes #19, Closes #20

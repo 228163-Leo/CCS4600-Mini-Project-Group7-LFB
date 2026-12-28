@@ -2,7 +2,7 @@
 
 **London Fire Brigade: 6-Min SLA-Breach Prediction & Monthly Incident Demand Projection**
 
-- **Course:** CCS/CSC4600 Data Mining (25%) · Semester 1, 2026/2027 · FSKTM, Universiti Putra Malaysia (UPM)
+- **Course:** CCS4600 Data Mining (25%) · Semester 1, 2026/2027 · FSKTM, Universiti Putra Malaysia (UPM)
 - **Lecturer:** Ts. Dr. Raihani Mohamed
 - **Stakeholder:** Operations & Resource Planning Commander, London Fire Brigade (LFB)
 - **GitHub Repository:** https://github.com/228163-Leo/CCS4600-Mini-Project-Group7-LFB
