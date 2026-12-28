@@ -1,0 +1,25 @@
+# Core data & scientific computing (Colab-aligned)
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.11.0
+openpyxl>=3.1.0
+
+# Visualization (Ch 3 & Dashboard)
+matplotlib>=3.7.0
+seaborn>=0.13.0
+plotly>=5.18.0
+
+# Machine Learning, Imbalance & Ch 7 Experiments
+scikit-learn>=1.4.0
+imbalanced-learn>=0.12.0
+lightgbm>=4.3.0
+xgboost>=2.0.0
+optuna>=3.6.0
+shap>=0.45.0
+joblib>=1.3.0
+
+# Time-Series Projection (Ch 5/7 Projection)
+statsmodels>=0.14.0
+
+# Interactive Dashboard (Recommended by lecturer)
+streamlit>=1.35.0

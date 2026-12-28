@@ -1,0 +1,104 @@
+{
+  "id_col": "row_id",
+  "time_col": "ym",
+  "target_col": "SLA_Breach",
+  "sla_threshold_sec": 360,
+  "numeric_cols": [
+    "hour",
+    "month",
+    "day_of_week",
+    "is_weekend",
+    "sin_hour",
+    "cos_hour",
+    "sin_month",
+    "cos_month",
+    "easting_rounded",
+    "northing_rounded",
+    "dist_to_station_km"
+  ],
+  "low_card_cat_cols": [
+    "property_category",
+    "area_type",
+    "address_qualifier",
+    "uk_season"
+  ],
+  "high_card_cat_cols": [
+    "borough",
+    "incident_station_ground",
+    "property_type",
+    "postcode_district"
+  ],
+  "dispatch_only_cols": [
+    "is_cross_station"
+  ],
+  "call_time_features": [
+    "hour",
+    "month",
+    "day_of_week",
+    "is_weekend",
+    "sin_hour",
+    "cos_hour",
+    "sin_month",
+    "cos_month",
+    "easting_rounded",
+    "northing_rounded",
+    "dist_to_station_km",
+    "property_category",
+    "area_type",
+    "address_qualifier",
+    "uk_season",
+    "borough",
+    "incident_station_ground",
+    "property_type",
+    "postcode_district"
+  ],
+  "dispatch_time_features": [
+    "hour",
+    "month",
+    "day_of_week",
+    "is_weekend",
+    "sin_hour",
+    "cos_hour",
+    "sin_month",
+    "cos_month",
+    "easting_rounded",
+    "northing_rounded",
+    "dist_to_station_km",
+    "property_category",
+    "area_type",
+    "address_qualifier",
+    "uk_season",
+    "borough",
+    "incident_station_ground",
+    "property_type",
+    "postcode_district",
+    "is_cross_station"
+  ],
+  "fairness_group_cols": [
+    "area_type",
+    "borough"
+  ],
+  "overview_only_cols": [
+    "overview_incident_group",
+    "attendance_time_sec"
+  ],
+  "leakage_demo_col": "leak_demo_pump_minutes",
+  "forbidden_cols": [
+    "FirstPumpArriving_AttendanceTime",
+    "attendance_time_sec",
+    "StopCodeDescription",
+    "IncidentGroup",
+    "overview_incident_group",
+    "SpecialServiceType",
+    "SecondPumpArriving_AttendanceTime",
+    "SecondPumpArriving_DeployedFromStation",
+    "NumStationsWithPumpsAttending",
+    "NumPumpsAttending",
+    "PumpCount",
+    "PumpMinutesRounded",
+    "PumpMinutesRounding",
+    "Notional Cost (\u00a3)",
+    "NumCalls",
+    "leak_demo_pump_minutes"
+  ]
+}
