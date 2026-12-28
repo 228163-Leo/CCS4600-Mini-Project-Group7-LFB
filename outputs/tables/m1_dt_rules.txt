@@ -1,0 +1,38 @@
+CCS4600 Mini Project (Group 07) — M2 Interpretable Depth-3 Decision Tree IF-THEN Rules
+Dataset : 32,000 Train rows ONLY (8,000 Hold-out Test Set strictly locked)
+5-Fold CV (Physical Units, no scaling/TargetEncoder): ROC-AUC=0.7911 ± 0.0028, PR-AUC=0.6105, F1=0.6472, Recall=0.8225, MCC=0.4358
+Note: class_weight='balanced' is applied during tree fitting; empirical breach% below reflects true unweighted train_df frequencies.
+
+=== 1. RAW sklearn export_text() ===
+|--- is_cross_station <= 0.50
+|   |--- dist_to_station_km <= 1.44
+|   |   |--- dist_to_station_km <= 0.98
+|   |   |   |--- weights: [6574.19, 1171.94] class: 0
+|   |   |--- dist_to_station_km >  0.98
+|   |   |   |--- weights: [3712.81, 1695.79] class: 0
+|   |--- dist_to_station_km >  1.44
+|   |   |--- dist_to_station_km <= 2.13
+|   |   |   |--- weights: [2303.52, 2520.49] class: 1
+|   |   |--- dist_to_station_km >  2.13
+|   |   |   |--- weights: [720.04, 2104.40] class: 1
+|--- is_cross_station >  0.50
+|   |--- area_type_Outer London <= 0.50
+|   |   |--- cos_hour <= 0.38
+|   |   |   |--- weights: [1280.90, 3089.24] class: 1
+|   |   |--- cos_hour >  0.38
+|   |   |   |--- weights: [600.66, 898.04] class: 1
+|   |--- area_type_Outer London >  0.50
+|   |   |--- dist_to_station_km <= 0.95
+|   |   |   |--- weights: [122.38, 1028.25] class: 1
+|   |   |--- dist_to_station_km >  0.95
+|   |   |   |--- weights: [685.50, 3491.86] class: 1
+
+=== 2. OPERATIONAL IF-THEN RULES (Sorted Highest to Lowest Empirical Breach Rate) ===
+1. IF is_cross_station > 0.50 AND area_type_Outer London > 0.50 AND dist_to_station_km <= 0.95 THEN HIGH RISK (SLA Breach >6m)  [n=850, breach=80.8%]
+2. IF is_cross_station > 0.50 AND area_type_Outer London > 0.50 AND dist_to_station_km > 0.95 THEN HIGH RISK (SLA Breach >6m)  [n=3,246, breach=71.9%]
+3. IF is_cross_station <= 0.50 AND dist_to_station_km > 1.44 AND dist_to_station_km > 2.13 THEN HIGH RISK (SLA Breach >6m)  [n=2,365, breach=59.5%]
+4. IF is_cross_station > 0.50 AND area_type_Outer London <= 0.50 AND cos_hour <= 0.38 THEN HIGH RISK (SLA Breach >6m)  [n=3,770, breach=54.7%]
+5. IF is_cross_station > 0.50 AND area_type_Outer London <= 0.50 AND cos_hour > 0.38 THEN HIGH RISK (SLA Breach >6m)  [n=1,400, breach=42.9%]
+6. IF is_cross_station <= 0.50 AND dist_to_station_km > 1.44 AND dist_to_station_km <= 2.13 THEN HIGH RISK (SLA Breach >6m)  [n=4,752, breach=35.4%]
+7. IF is_cross_station <= 0.50 AND dist_to_station_km <= 1.44 AND dist_to_station_km > 0.98 THEN LOWER RISK (On-Time Likely)  [n=6,078, breach=18.6%]
+8. IF is_cross_station <= 0.50 AND dist_to_station_km <= 1.44 AND dist_to_station_km <= 0.98 THEN LOWER RISK (On-Time Likely)  [n=9,539, breach=8.2%]
