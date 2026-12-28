@@ -40,6 +40,16 @@ All 5 members MUST follow these rules so every notebook matches **CCS4600 Exerci
    - Load `data/processed/split_indices.json` (`train_idx` = 32,000 rows, `test_idx` = 8,000 rows, `cv_folds` = 0..4 on `train_idx`).
    - Build identical fold tuples: `cv_splits = [(np.where(folds != k)[0], np.where(folds == k)[0]) for k in range(5)]`.
    - **M2 (PING) and M3 (LI) MUST NEVER touch `test_idx` during model comparison, hyperparameter tuning, feature selection, or threshold optimization.** `test_idx` is evaluated **EXACTLY ONCE** at the end of Issue #11 and audited for spatial fairness in Issue #19.
+5. **Dispatch-Time `ColumnTransformer` Guardrail (Never Silently Drop `is_cross_station`)**:
+   - In frozen `data/processed/schema_config.json`, `is_cross_station` is stored in `dispatch_only_cols` (separate from Call-Time `numeric_cols`).
+   - Whenever building a `ColumnTransformer(remainder="drop")` for `dispatch_time_features` (20 columns), you **MUST** union `dispatch_only_cols` into the numeric branch and assert full feature coverage:
+     ```python
+     numeric_pool = set(schema["numeric_cols"]) | set(schema.get("dispatch_only_cols", []))
+     num_cols = [c for c in feature_cols if c in numeric_pool]
+     low_cols = [c for c in feature_cols if c in schema["low_card_cat_cols"]]
+     high_cols = [c for c in feature_cols if c in schema["high_card_cat_cols"]]
+     assert set(num_cols + low_cols + high_cols) == set(feature_cols), "Column silently dropped!"
+     ```
 
 ## 3. File Prefix Isolation (Zero Merge Conflicts)
 | Member | Prefix | Owned Notebook(s) | Owned Outputs |

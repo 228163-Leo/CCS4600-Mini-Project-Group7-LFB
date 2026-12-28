@@ -38,7 +38,8 @@
 ## 2. `main` 现有冻结契约速查 & 下游交付契约
 - **上游输入（只读）**：
   - `data/processed/lfb_modeling_40k.csv`、`split_indices.json`、`schema_config.json`（Issue `#3` 冻结后即可立即启动 `#9`！）
-  - `outputs/tables/m1_ch6_metrics.csv`（Issue `#6` 合并后用于 `#10` 对齐 `E0_Dummy` 与 `E1_Best_Ch6` 起点分数）。
+  - `outputs/tables/m1_ch6_metrics.csv`（**已随 PR `#21` 合入 `main`**，直接用于 `#10` 对齐 `E0_Dummy_Majority` = `0.5000` 与 `E1_Best_Ch6` Dispatch-Time 基线：`Ch6_DecisionTree(d=6)` = `0.8093 ± 0.0022` / `Ch6_LogisticRegression` = `0.8077 ± 0.0032`）。
+  - **⚠️ `is_cross_station` Schema 防坑必读**：在 `schema_config.json` 中，`is_cross_station` 单独放在 `dispatch_only_cols`（不在 `numeric_cols` 内）！构造 `ColumnTransformer(remainder="drop")` 时，**必须显式合并** `numeric_pool = set(schema["numeric_cols"]) | set(schema.get("dispatch_only_cols", []))` 并断言 `set(num_cols + low_cols + high_cols) == set(dispatch_cols)`（共 20 列），严禁静默丢弃 `is_cross_station`！
   - **严格铁律**：所有 Ch 7 调参、特征选择、PCA、集成对比与阈值扫描**只能使用 `train_idx`（32,000 行）上的 5 折 `cv_folds`**；**`test_idx`（8,000 行）只能在 Issue `#11` 对唯一最终定型模型评估 1 次！**
 - **下游交付契约（供 M5 SHENG 在 Issues `#18` & `#19` 消费）**：
   1. **`models/final_model.joblib`**：完整端到端 `sklearn.pipeline.Pipeline`（直接接受含 `schema["dispatch_time_features"]` 列的原始 DataFrame 并支持 `.predict_proba(X)`，**严禁内含自定义 lambda / FunctionTransformer**，确保 Streamlit Cloud `joblib.load` 零报错）。
@@ -77,7 +78,7 @@
 | Exp ID | Ch 7 所属领域 | 相对上一最佳的单一改动 | 记录要点 |
 | :-: | :--- | :--- | :--- |
 | **E0** | Baseline | `DummyClassifier(most_frequent)`（与 `#6` `m1_ch6_metrics.csv` 对齐） | 起点（AUC 0.500） |
-| **E1** | Ch 6 Best | 最佳 Ch 6 单模型（如 `LogisticRegression(class_weight="balanced")`） | 对齐 `#6`（~0.772） |
+| **E1** | Ch 6 Best | 最佳 Ch 6 单模型（对齐 `m1_ch6_metrics.csv`：`DecisionTree(d=6)` `0.8093` / `LogisticRegression` `0.8077`） | 对齐 `#6` 实测起点 |
 | **E2** | Area 3 · Bagging | 切换为 `RandomForestClassifier(n_estimators=200, class_weight="balanced", random_state=42)` | 报告 5 折 mean ± std |
 | **E3** | Area 3 · Boosting 1 | 切换为 `LGBMClassifier(class_weight="balanced", random_state=42)` | 预期跃升至 ~0.817+ |
 | **E4** | Area 3 · Boosting 2 | 对比 `XGBClassifier(scale_pos_weight=..., random_state=42)` | 与 E3 同折对比 |
@@ -109,6 +110,7 @@
 3. **单次实验严格只改 1 个变量**：`m2_experiment_log.csv` 每行必须清晰写明相对上一个 `kept=Yes` 模型的单一变更。
 4. **控制 Colab 耗时**：Optuna 设 `n_trials=25`、`optuna.logging.set_verbosity(optuna.logging.WARNING)`，确保整本 Notebook 在 Colab CPU 5–8 分钟内一键跑通。
 5. **反序列化自测**：导出 `models/final_model.joblib` 后，立即在下一个 Cell 执行 `joblib.load(...).predict_proba(test_df.head(5)[dispatch_cols])` 验证无报错。
+6. **严防 `is_cross_station` 被 `ColumnTransformer(remainder="drop")` 静默丢弃**：`is_cross_station` 在 `schema_config.json` 中位于 `dispatch_only_cols` 而非 `numeric_cols`！构建预处理器时必须将 `dispatch_only_cols` 并入数值管道（`numeric_pool = set(schema["numeric_cols"]) | set(schema.get("dispatch_only_cols", []))`），并加断言核验全部 20 列均被路由且 Dispatch-Time 5 折 CV ROC-AUC `> 0.80`。
 
 ---
 
@@ -162,7 +164,8 @@ ONLY create/edit M3-owned files:
 - docs/report_drafts/s04b_ch7.md
 Do NOT modify `data/processed/*`, `src/*`, `dashboard/*`, or other members' notebooks/outputs.
 Requirements:
-1. Load frozen `lfb_modeling_40k.csv`, `split_indices.json`, and `schema_config.json` (`RANDOM_STATE = 42`). Run ALL Ch 7 experiments strictly on `train_idx` (32,000 rows) using the exact 5 folds in `split_indices.json["cv_folds"]`. NEVER touch `test_idx` until final single-touch evaluation in Issue #11.
+1. Load frozen `lfb_modeling_40k.csv`, `split_indices.json`, `schema_config.json`, and merged `outputs/tables/m1_ch6_metrics.csv` (`RANDOM_STATE = 42`). Run ALL Ch 7 experiments strictly on `train_idx` (32,000 rows) using the exact 5 folds in `split_indices.json["cv_folds"]`. NEVER touch `test_idx` until final single-touch evaluation in Issue #11.
+   - CRITICAL SCHEMA GUARDRAIL: `is_cross_station` is stored in `schema["dispatch_only_cols"]` (NOT `schema["numeric_cols"]`). When building `ColumnTransformer`, ALWAYS union `numeric_pool = set(schema["numeric_cols"]) | set(schema.get("dispatch_only_cols", []))` and assert `set(num_cols + low_cols + high_cols) == set(schema["dispatch_time_features"])` (all 20 columns routed, Dispatch CV ROC-AUC > 0.80) so `is_cross_station` is never silently dropped!
 2. Cover all 4 Chapter 7 areas one change at a time (10–12 logged runs in `m2_experiment_log.csv`, aligned with #6 E0/E1 baseline and including honest negative results such as PCA):
    - Area 1 (Tuning): `RandomizedSearchCV` AND `Optuna` Bayesian optimization inside 32k 5-fold CV on >=2 models (LightGBM & RandomForest/XGBoost).
    - Area 2 (Feature Selection & Extraction inside Pipeline): Filter (`mutual_info_classif`), Wrapper/Embedded (`RFE` or `SelectFromModel`), and Extraction (`PCA`), plotting feature count vs CV score.

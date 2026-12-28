@@ -57,7 +57,7 @@
    - **异常值诊断（复刻 Ch 5 Lab Task E & Ch 5b Lab C1/C3）**：对 `train_df["attendance_time_sec"]` 计算 `Q1, Median, Q3, IQR, Upper Fence (Q3 + 1.5*IQR)` 及离群比例；再对 `["easting_rounded", "northing_rounded", "hour", "dist_to_station_km"]` 跑 `IsolationForest(contamination=0.01, random_state=0)`，论证为何保留真实延误案例（*Anomaly ≠ Error*）。
 3. **Cell 4（标准无泄漏 `ColumnTransformer` 工厂函数）**
    - `build_preprocessor(feature_cols, dense_output=False)`：
-     - 数值列：`Pipeline([("imp", SimpleImputer(strategy="median")), ("sc", StandardScaler())])`
+     - 数值列（**必须并入 `dispatch_only_cols`**，即 `numeric_pool = set(schema["numeric_cols"]) | set(schema.get("dispatch_only_cols", []))`，防止 `remainder="drop"` 静默丢弃 `is_cross_station`！）：`Pipeline([("imp", SimpleImputer(strategy="median")), ("sc", StandardScaler())])`
      - 低基数类别：`Pipeline([("imp", SimpleImputer(strategy="most_frequent")), ("oh", OneHotEncoder(handle_unknown="ignore", sparse_output=not dense_output))])`
      - 高基数类别：`Pipeline([("imp", SimpleImputer(strategy="most_frequent")), ("te", TargetEncoder(random_state=42))])`（对齐 Ch 4 Session 2 Slide 11！）
 4. **Cell 5（Issue `#6` — Dummy + 4 类 Ch 6 核心模型 & Call-Time vs Dispatch-Time 双口径）**

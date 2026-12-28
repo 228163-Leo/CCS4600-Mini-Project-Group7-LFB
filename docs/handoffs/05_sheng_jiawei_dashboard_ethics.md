@@ -85,7 +85,7 @@
 
 ## 4. 避坑清单（Streamlit Cloud & Ch 8 雷区）
 1. **依赖版本同步**：`dashboard/requirements.txt` 中的 `scikit-learn`、`lightgbm`、`xgboost`、`joblib` 主版本必须与 M3 LI 训练环境一致，否则 Streamlit Cloud 上 `joblib.load` 会抛反序列化错误。
-2. **绝不把 `overview_incident_group` 传进 `final_model.joblib`**：实时打分器构造单行 DataFrame 时，严格按 `model_metadata.json["feature_columns"]` 顺序填列。
+2. **绝不把 `overview_incident_group` 传进 `final_model.joblib`，且绝不能漏传 `is_cross_station`**：实时打分器构造单行 DataFrame 时，严格按 `model_metadata.json["feature_columns"]`（与 `schema["dispatch_time_features"]` 一致，共 20 列）顺序填列——注意 `is_cross_station` 在 `schema_config.json` 里位于 `dispatch_only_cols`（不在 `numeric_cols` 中），必须作为数值 `0`/`1` 显式传入并加列数断言。
 3. **公平性审计必须跑在 8k Test Set 上**：切勿用 32k 训练集结果算公平性，避免过拟合掩盖真实漏报差异。
 4. **演示前 5 分钟预热云端链接**：Streamlit Cloud 免费版闲置后会休眠，上台前务必先点开预热（同时本地备好 `streamlit run dashboard/app.py` 兜底）。
 
