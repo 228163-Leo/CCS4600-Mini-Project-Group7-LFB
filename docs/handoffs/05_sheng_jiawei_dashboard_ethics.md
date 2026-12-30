@@ -28,15 +28,20 @@
 
 ---
 
-## 2. `main` 现有冻结契约速查（两阶段并行策略）
-- **阶段 A（Issue `#3` 冻结后立即启动 `#17`，零阻塞！）**：
-  - 读取 `data/processed/lfb_modeling_40k.csv`（用 **`overview_incident_group`** 驱动侧边栏 Incident Group 筛选器！）、`data/processed/lfb_monthly_57m.csv`、`data/processed/schema_config.json`。
-  - 先把 3 视图壳子、全局侧边栏筛选器、View 1 全量交互图表、以及 View 2/3 对尚未合入产物的优雅占位检查（`if path.exists()`）全部做好。
-- **阶段 B（Issues `#11` 与 `#16` 合并后完成 `#18` & `#19`）**：
-  - 从 `main` 拉取并只读接入：
-    - `models/final_model.joblib` + `models/model_metadata.json`（端到端 Pipeline，直接接收含 `schema["dispatch_time_features"]` 的单行 DataFrame）
-    - `outputs/tables/m1_ch6_metrics.csv`、`m2_experiment_log.csv`、`m2_efficiency_table.csv`、`m2_test_predictions.csv`（8k Test 唯一一次预测）、`m2_shap_summary.csv`
-    - `outputs/tables/ts_validation_12m.csv`、`ts_error_summary.csv`、`ts_forecast_whatif.csv`
+## 2. `main` 现有冻结契约速查（上游全部就绪 — 可一次性端到端完成 `#17–#19`！）
+- **全量 14 个上游文件已随 M1/M2/M3/M4 全部合入 `main`（无任何阻塞！）**，拉取最新 `main` 后只读接入：
+  - **M1 冻结底座**：`data/processed/lfb_modeling_40k.csv`（用 **`overview_incident_group`** 驱动侧边栏 Incident Group 筛选器，绝不传给模型）、`lfb_monthly_57m.csv`、`split_indices.json`、`schema_config.json`。
+  - **M2 基线表**：`outputs/tables/m1_ch6_metrics.csv`（10 行，含 Call vs Dispatch 双口径；Dispatch 最佳 Ch 6 `DecisionTree 0.8093` / `LogReg 0.8077`）。
+  - **M3 终版模型与 8k 测试产物（PR `#23` 已合入）**：
+    - `models/final_model.joblib`（`0.993 MB`，纯标准 `sklearn` + `lightgbm`，零 lambda/FunctionTransformer，序列化环境为 **`scikit-learn==1.6.1`** 与 **`lightgbm==4.6.0`**）
+    - `models/model_metadata.json`（`model_name = "Tuned LightGBM (Dispatch-Time)"`，**严格大于阈值规则 `y_prob > 0.495`**；8k Test 实测：`ROC-AUC = 0.8405`、`PR-AUC = 0.7234`、`Recall = 76.58%`、`F1 = 0.6898`、`Precision = 62.75%`、`MCC = 0.5161`、`Brier = 0.1597`、`predict_ms_per_record = 8.09 ms`）
+    - `outputs/tables/m2_experiment_log.csv`（25 行，含 `experiment_id, experiment_type, model, roc_auc_mean, roc_auc_std, kept, deployment_selected` 等列；绘改进路径时筛选主路径 `E0, E1, E2, E3, E8-LGBM, E9-LGBM` 并对比 `E10-Vote / E10-Stack`）
+    - `outputs/tables/m2_efficiency_table.csv`（7 行：`model, train_time_s, predict_ms_per_record, model_size_mb, cv_roc_auc_mean, cv_roc_auc_std, cv_recall_mean`）
+    - `outputs/tables/m2_test_predictions.csv`（精确 8,000 行：`row_id, y_true, y_prob, y_pred_default, y_pred_tuned`；供 `#19` 直接跑 8k Test 空间公平性审计）
+    - `outputs/tables/m2_shap_summary.csv`（42 行：`feature, mean_abs_shap` 降序，Top 3 为 `num__is_cross_station` `0.857`、`num__dist_to_station_km` `0.488`、`high__postcode_district` `0.275`；看板展示时建议清洗 `num__`/`high__`/`low__` 前缀提升可读性）
+  - **M4 展望与情景表（PR `#22` 已合入）**：
+    - `outputs/tables/ts_validation_12m.csv`（12 行）与 `outputs/tables/ts_error_summary.csv`（`SARIMA(1,0,0)(0,1,0,12)+c` `5.56%` MAPE 胜出，`Damped ETS` `6.34%`，`Seasonal Naive` `7.88%`）
+    - `outputs/tables/ts_forecast_whatif.csv`（69 行 = 57 历史 + 12 预测，列含 `baseline, lower_80, upper_80, lower_95, upper_95, heatwave_plus20, afa_screen_minus25, saved_dispatches, saved_gbp, sla_relief_low, sla_relief_high, best_method`；View 3 实时 AFA `0–40%` 滑块按 2024–2026 实测 `afa_share = 35.23%`、单次误报均价 `£476.90`、跨站超时差 `+39.37 pp` 联动重算）
 
 ---
 
@@ -56,13 +61,13 @@
      - 左上 4 列 KPI 卡（Total Calls · SLA Breach % · False Alarm Cost £ · Median Attendance Sec）
      - 33-Borough 0 起点排序水平柱状图（Inner vs Outer 配色 + London Mean 虚线）
      - 57-Month 季节趋势与 False Alarm 占比双轴/组合图 + 根因说明条（45.7% 误报 £87M 驱动跨站派车）。
-  2. **`View 2 · Prediction & Ch 8`**（Headline: *"Dispatch Model ≥0.82 AUC; Cross-Station = #1 Driver"*）：
-     - Ch 7 改进路径折线图（读取 `m2_experiment_log.csv`）+ TreeSHAP 全局特征柱状图（读取 `m2_shap_summary.csv`）与效率权衡表
-     - **Live 999 SLA-Breach Risk Scorer**：用户输入 `Borough`、`Hour`、`Month`、`Weekday`、`Property Category`、`Station Ground`、`is_cross_station (0/1)` → 自动补齐 `sin/cos` 与该站坐标中位数 → 实时调用 `final_model.joblib.predict_proba(...)` 输出 **Plotly Gauge 概率仪表盘 + 风险等级 + 调度建议**
-     - **Ch 8 Equity Readout**：直接展示 8k Test Set 上 Inner vs Outer London 的 Recall / FNR 对比卡片。
-  3. **`View 3 · Projection & What-if`**（Headline: *"Jul–Aug Hits 1.30× Feb Low; AFA Check Frees Pumps"*）：
-     - 57 月历史 + 12 月预测扇形图（80%/95% 半透明置信带 + 所选 What-if 情景曲线，响应侧边栏 AFA 0–40% 滑块实时重算！）
-     - Impact Cards（Calls Saved · £ Saved · SLA Relief Sensitivity Band）+ 12 月留出验证误差表（`ts_error_summary.csv`）。
+  2. **`View 2 · Prediction & Ch 8`**（Headline: *"Tuned LightGBM Hits 0.8405 Test AUC; Cross-Station = #1 Driver"*）：
+     - Ch 7 改进路径折线图（读取 `m2_experiment_log.csv`）+ TreeSHAP 全局特征柱状图（读取 `m2_shap_summary.csv`，展示友好特征名）与效率权衡表（`m2_efficiency_table.csv`，突出 LightGBM `0.99 MB / 8.09 ms` vs Voting `80.17 MB / 28.2 ms`）
+     - **Live 999 SLA-Breach Risk Scorer**：用户输入 `Borough`、`Hour`、`Month`、`Weekday`、`Property Category`、`Station Ground`、`is_cross_station (0/1)` → 自动补齐 `sin/cos`、该站坐标中位数与 `dist_to_station_km` → 实时调用 `final_model.joblib.predict_proba(...)` 并按严格阈值规则 **`prob > 0.495`**（`model_metadata.json["decision_threshold"]`）输出 **Plotly Gauge 概率仪表盘 + 风险等级 + 调度建议**
+     - **Ch 8 Equity Readout**：直接展示 8k Test Set 上 Inner vs Outer London 的 Recall / FNR 对比卡片（读取 `db_fairness_by_borough.csv`）。
+  3. **`View 3 · Projection & What-if`**（Headline: *"SARIMA 5.56% MAPE; Jul Peak Hits 15.1k & AFA −25% Frees 13.6k/yr"*）：
+     - 57 月历史 + 12 月预测扇形图（80%/95% 半透明置信带 + 所选 What-if 情景曲线，响应侧边栏 AFA `0–40%` 滑块实时重算！）
+     - Impact Cards（Calls Saved / yr · £ Notional Saved / yr · SLA Relief Sensitivity Band；明确标注区分 View 1 的 `2024–2026` 累计全误报 `£87.0M` 与 View 3 的年度 AFA 节省 `£6.50M/yr`）+ 12 月留出验证误差表（`ts_error_summary.csv`）。
 - **部署上线**：部署至 **Streamlit Community Cloud**（免费公开链接），将线上 URL 同步给 M1 CHEN 填入 `README.md`，并截取 3 张高清视图存为 `outputs/figures/db_view1_overview.png` ~ `db_view3_projection.png`。
 
 ### 3.2 `notebooks/04_ch8_fairness_audit.ipynb`（Issue `#19`）
@@ -70,7 +75,7 @@
 1. 按 `row_id` 合并 `lfb_modeling_40k.csv` 与 `outputs/tables/m2_test_predictions.csv`（**严格覆盖全部 8,000 行独立 Test Set**）。
 2. 按 `area_type`（Inner vs Outer London）与全伦敦 33 个 `borough`，计算 `n, actual_sla_rate, recall, fnr, fpr, precision, f1, median_attendance_sec`，量化 **Outer vs Inner Recall Gap & FNR Gap**，导出 `outputs/tables/db_fairness_by_borough.csv` 与 `outputs/figures/db_fairness_gap.png`（300 DPI）。
 3. 逐条诚实完成 **Chapter 8 Responsible Data Mining Checklist**（Privacy/PDPA 0 PII & 禁止逆地理编码、Spatial Fairness、Asymmetric FN>FP Life-Safety Cost、Explainability、Human-in-the-loop Dispatch Only、Concept Drift & Quarterly Retraining），导出 `outputs/tables/db_ch8_checklist.csv`。
-4. 用本人原创英文撰写 `docs/report_drafts/s06_08_dashboard_ethics.md`（S6 看板使用指引、S7 Success Metric 验收 + Ch 8 + 局限性、S8 结论与建议；Turnitin AI `<20%`）。
+4. 撰写 `docs/report_drafts/s06_08_dashboard_ethics.md`（S6 看板使用指引、S7 全部成功指标实测验收 `Test ROC-AUC 0.8405 ≥ 0.82` / `Recall 76.58% ≥ 75%` / `12m MAPE 5.56% < 8%` + Ch 8 Checklist + 8k 空间公平性 + 局限性、S8 结论与建议；请尽量用朴实自然的学术英语撰写、避免 AI 模板词，最终由 M1 统一合稿与降 AI 率；全文课程代码统一用 **`CCS4600`**）。
 
 ### 3.3 `report/CCS4600_MP_Group07_Slides.pptx/.pdf`（Issue `#20`）
 - 10–12 页最终汇报 PPT，按任务书 10 分钟结构精准切分给 5 人每人 **2.0 分钟**：
@@ -84,8 +89,8 @@
 ---
 
 ## 4. 避坑清单（Streamlit Cloud & Ch 8 雷区）
-1. **依赖版本同步**：`dashboard/requirements.txt` 中的 `scikit-learn`、`lightgbm`、`xgboost`、`joblib` 主版本必须与 M3 LI 训练环境一致，否则 Streamlit Cloud 上 `joblib.load` 会抛反序列化错误。
-2. **绝不把 `overview_incident_group` 传进 `final_model.joblib`，且绝不能漏传 `is_cross_station`**：实时打分器构造单行 DataFrame 时，严格按 `model_metadata.json["feature_columns"]`（与 `schema["dispatch_time_features"]` 一致，共 20 列）顺序填列——注意 `is_cross_station` 在 `schema_config.json` 里位于 `dispatch_only_cols`（不在 `numeric_cols` 中），必须作为数值 `0`/`1` 显式传入并加列数断言。
+1. **依赖版本精确锁定（防 Streamlit Cloud `joblib.load` 报错！）**：M3 LI 导出 `models/final_model.joblib` 使用的是 **`scikit-learn==1.6.1`** 与 **`lightgbm==4.6.0`**；请在 `dashboard/requirements.txt` 中精确锁定 `scikit-learn==1.6.1`、`lightgbm==4.6.0`（及 `joblib`、`pandas`、`numpy`、`plotly`、`streamlit`），上线前本地务必验证 `joblib.load` 推理零报错！
+2. **绝不把 `overview_incident_group` 传进 `final_model.joblib`，严格对齐 `p > 0.495` 且绝不能漏传 `is_cross_station`**：实时打分器构造单行 DataFrame 时，严格按 `model_metadata.json["feature_columns"]`（与 `schema["dispatch_time_features"]` 一致，共 20 列）顺序填列——注意 `is_cross_station` 在 `schema_config.json` 里位于 `dispatch_only_cols`（不在 `numeric_cols` 中），必须作为数值 `0`/`1` 显式传入并加列数断言；高风险预警判定使用严格大于 **`prob > meta["decision_threshold"]`**（`0.495`），与 `m2_test_predictions.csv` 的 `y_pred_tuned` 100% 保持一致。
 3. **公平性审计必须跑在 8k Test Set 上**：切勿用 32k 训练集结果算公平性，避免过拟合掩盖真实漏报差异。
 4. **演示前 5 分钟预热云端链接**：Streamlit Cloud 免费版闲置后会休眠，上台前务必先点开预热（同时本地备好 `streamlit run dashboard/app.py` 兜底）。
 
