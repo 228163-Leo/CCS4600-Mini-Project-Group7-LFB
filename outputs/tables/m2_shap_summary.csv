@@ -1,0 +1,43 @@
+feature,mean_abs_shap
+num__is_cross_station,0.8574519948872305
+num__dist_to_station_km,0.4878834145991621
+high__postcode_district,0.27499735497654554
+high__property_type,0.1613509106730965
+num__hour,0.1450569222495095
+high__incident_station_ground,0.10974496476758794
+num__northing_rounded,0.1080451363368713
+num__easting_rounded,0.09861507562159841
+high__borough,0.08384113573768483
+num__cos_hour,0.05793331235638953
+num__day_of_week,0.05729185329126902
+low__area_type_Inner London,0.02902447590141595
+low__property_category_Other Residential,0.028094386903312465
+num__month,0.024429702256700225
+low__property_category_Non Residential,0.023732388961346794
+num__sin_hour,0.02354222430853905
+num__cos_month,0.02281435732815358
+low__address_qualifier_Correct incident location,0.020532935844817846
+num__sin_month,0.019231953083527018
+low__property_category_Dwelling,0.01762765287688008
+low__property_category_Outdoor,0.011393286638188333
+num__is_weekend,0.010275608443498256
+low__uk_season_Autumn,0.00945194793152919
+low__uk_season_Summer,0.008539655612759534
+low__address_qualifier_In street outside gazetteer location,0.0081610489907066
+low__area_type_Outer London,0.007728439259439977
+low__address_qualifier_Open land/water - nearest gazetteer location,0.006696688552054507
+low__property_category_Road Vehicle,0.005033051860493079
+low__uk_season_Spring,0.00497152063494302
+low__address_qualifier_Within same building,0.004423023286045274
+low__property_category_Outdoor Structure,0.0033774930777255765
+low__uk_season_Winter,0.003052979951367876
+low__address_qualifier_Railway land or rolling stock,0.0019952387974621283
+low__address_qualifier_In street close to gazetteer location,0.0016724271971330564
+low__address_qualifier_On land associated with building,0.0010418520979250524
+low__address_qualifier_Nearby address - no building in street,0.0007347356337275701
+low__address_qualifier_Nearby address - street not listed in gazetteer,0.0005633215278999936
+low__property_category_Aircraft,0.0
+low__property_category_Boat,0.0
+low__property_category_Rail Vehicle,0.0
+low__address_qualifier_In street remote from gazetteer location,0.0
+low__address_qualifier_On motorway / elevated road,0.0
