@@ -6,7 +6,7 @@
 - **Lecturer:** Ts. Dr. Raihani Mohamed
 - **Stakeholder:** Operations & Resource Planning Commander, London Fire Brigade (LFB)
 - **GitHub Repository:** https://github.com/228163-Leo/CCS4600-Mini-Project-Group7-LFB
-- **Live Streamlit Dashboard:** `<待 SHENG 部署后填入 Streamlit Cloud URL>`
+- **Live Streamlit Dashboard:** https://ccs4600-mini-project-group7-lfb-diu9huzewyv7jsmxlzbj3b.streamlit.app/
 
 ---
 
